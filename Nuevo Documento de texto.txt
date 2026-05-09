@@ -1,0 +1,22 @@
+SERVICIO WEB LOGIN - API SENA
+
+Aprendiz: harold Mauricio Valencia Suarez
+Programa: Análisis y Desarrollo de Software
+Evidencia:Evidencia de desempeño: GA7-220501096-AA5-EV01 diseño y desarrollo de servicios web - caso
+Instructor: Gian Carlos acosta
+Fecha: 09/05/2026
+
+Descripción:
+Proyecto desarrollado con React, Node.js y Express.
+
+El sistema permite:
+- Registro de usuarios
+- Inicio de sesión
+- Validación de autenticación
+
+Tecnologías utilizadas:
+- React
+- Vite
+- Node.js
+- Express
+- Axios
