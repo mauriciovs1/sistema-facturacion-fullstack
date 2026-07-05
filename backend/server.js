@@ -1,62 +1,33 @@
-// Pruebas de endpoints realizadas con éxito en Postman - Mauricio Valencia
-// Importamos express
-const express = require("express");
+require("dotenv").config();
 
-// Importamos cors
+const express = require("express");
 const cors = require("cors");
 
-// Creamos aplicación
+const conectarDB = require("./config/db");
+const authRoutes = require("./routes/auth.routes");
+const passwordRoutes = require("./routes/password.routes");
+
 const app = express();
 
-// Puerto
-const PORT = 3000;
+// Conectar a MongoDB
+conectarDB();
 
-// Middleware
+// Middlewares
 app.use(cors());
 app.use(express.json());
 
-// Usuario temporal
-let usuarioGuardado = {
-  usuario: "",
-  password: ""
-};
-
-// Ruta registro
-app.post("/registro", (req, res) => {
-
-  const { usuario, password } = req.body;
-
-  usuarioGuardado.usuario = usuario;
-  usuarioGuardado.password = password;
-
-  res.json({
-    mensaje: "Usuario registrado correctamente"
-  });
-});
-
-// Ruta login
-app.post("/login", (req, res) => {
-
-  const { usuario, password } = req.body;
-
-  if (
-    usuario === usuarioGuardado.usuario &&
-    password === usuarioGuardado.password
-  ) {
-
+// Ruta de prueba
+app.get("/", (req, res) => {
     res.json({
-      mensaje: "Autenticación satisfactoria"
+        mensaje: "API de Facturación funcionando correctamente"
     });
-
-  } else {
-
-    res.status(401).json({
-      mensaje: "Error en la autenticación"
-    });
-  }
 });
 
-// Encender servidor
-app.listen(PORT, () => {
-  console.log(`Servidor corriendo en puerto ${PORT}`);
+// Rutas de autenticación
+app.use("/api/auth", authRoutes);
+app.use("/api/auth", passwordRoutes);
+
+// Iniciar servidor
+app.listen(process.env.PORT, () => {
+    console.log(`🚀 Servidor corriendo en el puerto ${process.env.PORT}`);
 });
