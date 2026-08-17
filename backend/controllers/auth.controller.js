@@ -50,9 +50,14 @@ const login = async (req, res) => {
 
         const { correo, password } = req.body;
 
+        console.log("=== Intentando iniciar sesión ===");
+        console.log("Correo:", correo);
+
         const usuario = await Usuario.findOne({ correo });
 
         if (!usuario) {
+
+            console.log("❌ No existe el correo:", correo);
 
             return res.status(401).json({
                 mensaje: "Correo incorrecto"
@@ -63,6 +68,8 @@ const login = async (req, res) => {
         const coincide = await bcrypt.compare(password, usuario.password);
 
         if (!coincide) {
+
+            console.log("❌ Contraseña incorrecta para:", correo);
 
             return res.status(401).json({
                 mensaje: "Contraseña incorrecta"
@@ -80,6 +87,8 @@ const login = async (req, res) => {
             }
         );
 
+        console.log("✅ Login correcto:", correo);
+
         res.json({
             mensaje: "Inicio de sesión exitoso",
             token,
@@ -91,6 +100,8 @@ const login = async (req, res) => {
         });
 
     } catch (error) {
+
+        console.log("❌ Error en login:", error);
 
         res.status(500).json({
             mensaje: error.message
@@ -116,9 +127,6 @@ const olvidePassword = async (req, res) => {
             });
 
         }
-
-        // Más adelante enviaremos un enlace real.
-        // Por ahora solo verificamos que el correo exista.
 
         res.json({
             mensaje: "Usuario encontrado. El siguiente paso será enviar el correo."
